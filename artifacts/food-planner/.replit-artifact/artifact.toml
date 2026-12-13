@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/"
+title = "Food Planner"
+description = "A native recipe and meal-planning app for discovering meals, saving favorites, planning a week, and keeping a grocery list on iOS and Android."
+version = "1.0.0"
+id = "artifacts/food-planner"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/" ]
+localPort = 26134
+
+[services.development]
+run = "pnpm --filter @workspace/food-planner run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/food-planner", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/food-planner", "run", "serve" ]
+
+[services.env]
+PORT = "26134"
+BASE_PATH = "/"
