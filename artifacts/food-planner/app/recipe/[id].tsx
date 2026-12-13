@@ -15,6 +15,7 @@ import { recipes } from '@/data/recipes';
 import { usePlanner } from '@/context/PlannerContext';
 import { useColors } from '@/hooks/useColors';
 import { useState } from 'react';
+import { gentlePerspective, liftedSurface } from '@/constants/dimensional';
 
 export default function RecipeDetailScreen() {
   const colors = useColors();
@@ -60,6 +61,7 @@ export default function RecipeDetailScreen() {
           style={[
             styles.navButton,
             { backgroundColor: colors.card, borderColor: colors.border },
+            liftedSurface(colors.forest),
           ]}
         >
           <Feather name="arrow-left" size={19} color={colors.foreground} />
@@ -78,6 +80,7 @@ export default function RecipeDetailScreen() {
           style={[
             styles.navButton,
             { backgroundColor: colors.card, borderColor: colors.border },
+            liftedSurface(colors.forest),
           ]}
         >
           <Feather
@@ -93,12 +96,24 @@ export default function RecipeDetailScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
       >
-        <View style={styles.hero}>
-          <Image source={recipe.image} style={styles.heroImage} />
-          <View style={[styles.heroPill, { backgroundColor: colors.card }]}>
-            <Text style={[styles.heroPillText, { color: colors.forest }]}>
-              {recipe.category}
-            </Text>
+        <View
+          style={[
+            styles.heroDeck,
+            liftedSurface(colors.forest, 'strong'),
+            gentlePerspective,
+          ]}
+        >
+          <View
+            pointerEvents="none"
+            style={[styles.heroEdge, { backgroundColor: colors.sage }]}
+          />
+          <View style={styles.hero}>
+            <Image source={recipe.image} style={styles.heroImage} />
+            <View style={[styles.heroPill, { backgroundColor: colors.card }]}>
+              <Text style={[styles.heroPillText, { color: colors.forest }]}>
+                {recipe.category}
+              </Text>
+            </View>
           </View>
         </View>
 
@@ -133,7 +148,14 @@ export default function RecipeDetailScreen() {
             accessibilityRole="button"
             testID="detail-add-to-plan"
             onPress={() => setPlannerOpen(true)}
-            style={[styles.planButton, { backgroundColor: colors.primary }]}
+            style={[
+              styles.planButton,
+              {
+                backgroundColor: colors.primary,
+                borderBottomColor: colors.forest,
+              },
+              liftedSurface(colors.forest),
+            ]}
           >
             <Feather
               name="calendar"
@@ -156,7 +178,12 @@ export default function RecipeDetailScreen() {
         <View
           style={[
             styles.detailCard,
-            { backgroundColor: colors.card, borderColor: colors.border },
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              borderBottomColor: colors.sage,
+            },
+            liftedSurface(colors.forest),
           ]}
         >
           <View style={styles.sectionHeader}>
@@ -205,6 +232,7 @@ export default function RecipeDetailScreen() {
               style={[
                 styles.stepNumber,
                 { backgroundColor: colors.paleSage },
+                liftedSurface(colors.forest),
               ]}
             >
               <Text style={[styles.stepNumberText, { color: colors.primary }]}>
@@ -248,6 +276,7 @@ const styles = StyleSheet.create({
     width: 39,
     height: 39,
     borderWidth: 1,
+    borderBottomWidth: 3,
     borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
@@ -258,11 +287,22 @@ const styles = StyleSheet.create({
     letterSpacing: 1.1,
   },
   content: { paddingHorizontal: 20, paddingBottom: 45 },
+  heroDeck: {
+    height: 290,
+    position: 'relative',
+    marginTop: 8,
+    marginBottom: 8,
+  },
+  heroEdge: {
+    ...StyleSheet.absoluteFill,
+    top: 8,
+    left: 3,
+    borderRadius: 28,
+  },
   hero: {
     height: 280,
     borderRadius: 25,
     overflow: 'hidden',
-    marginTop: 8,
   },
   heroImage: { width: '100%', height: '100%' },
   heroPill: {
@@ -275,7 +315,7 @@ const styles = StyleSheet.create({
   },
   heroPillText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   intro: { paddingTop: 21, paddingBottom: 24 },
-  title: { fontFamily: 'Inter_700Bold', fontSize: 26, lineHeight: 32 },
+  title: { fontFamily: 'serif', fontSize: 26, lineHeight: 32 },
   subtitle: {
     fontFamily: 'Inter_400Regular',
     fontSize: 13,
@@ -294,6 +334,7 @@ const styles = StyleSheet.create({
   planButton: {
     minHeight: 52,
     borderRadius: 16,
+    borderBottomWidth: 5,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -302,6 +343,7 @@ const styles = StyleSheet.create({
   planButtonText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   detailCard: {
     borderWidth: 1,
+    borderBottomWidth: 5,
     borderRadius: 22,
     paddingHorizontal: 17,
     paddingTop: 18,

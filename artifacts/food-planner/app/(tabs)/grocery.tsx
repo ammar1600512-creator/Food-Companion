@@ -14,6 +14,7 @@ import { recipes } from '@/data/recipes';
 import { usePlanner } from '@/context/PlannerContext';
 import { useColors } from '@/hooks/useColors';
 import { getNextSevenDays } from '@/utils/dates';
+import { liftedSurface } from '@/constants/dimensional';
 
 interface GroceryLine {
   id: string;
@@ -85,6 +86,7 @@ export default function GroceryScreen() {
               style={[
                 styles.basketIcon,
                 { backgroundColor: colors.paleSage },
+                liftedSurface(colors.forest),
               ]}
             >
               <Feather name="shopping-bag" size={20} color={colors.primary} />
@@ -94,7 +96,12 @@ export default function GroceryScreen() {
           <View
             style={[
               styles.progressCard,
-              { backgroundColor: colors.forest, borderColor: colors.forest },
+              {
+                backgroundColor: colors.forest,
+                borderColor: colors.forest,
+                borderBottomColor: colors.primary,
+              },
+              liftedSurface(colors.forest, 'strong'),
             ]}
           >
             <View style={styles.progressTop}>
@@ -139,6 +146,7 @@ export default function GroceryScreen() {
             style={[
               styles.addItemBox,
               { backgroundColor: colors.card, borderColor: colors.border },
+              liftedSurface(colors.forest),
             ]}
           >
             <Feather name="plus" size={19} color={colors.primary} />
@@ -165,7 +173,11 @@ export default function GroceryScreen() {
                   backgroundColor: newItem.trim()
                     ? colors.primary
                     : colors.muted,
+                  borderBottomColor: newItem.trim()
+                    ? colors.forest
+                    : colors.border,
                 },
+                liftedSurface(colors.forest),
               ]}
             >
               <Feather
@@ -212,7 +224,12 @@ export default function GroceryScreen() {
               <View
                 style={[
                   styles.listCard,
-                  { backgroundColor: colors.card, borderColor: colors.border },
+                  {
+                    backgroundColor: colors.card,
+                    borderColor: colors.border,
+                    borderBottomColor: colors.sage,
+                  },
+                  liftedSurface(colors.forest),
                 ]}
               >
                 {plannedLines.map((item, index) => {
@@ -299,7 +316,12 @@ export default function GroceryScreen() {
               <View
                 style={[
                   styles.listCard,
-                  { backgroundColor: colors.card, borderColor: colors.border },
+                  {
+                    backgroundColor: colors.card,
+                    borderColor: colors.border,
+                    borderBottomColor: colors.sage,
+                  },
+                  liftedSurface(colors.forest),
                 ]}
               >
                 {customGroceryItems.map((item, index) => {
@@ -395,7 +417,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1.1,
     marginBottom: 5,
   },
-  title: { fontFamily: 'Inter_700Bold', fontSize: 28 },
+  title: { fontFamily: 'serif', fontSize: 28 },
   basketIcon: {
     width: 46,
     height: 46,
@@ -406,6 +428,7 @@ const styles = StyleSheet.create({
   progressCard: {
     padding: 17,
     borderWidth: 1,
+    borderBottomWidth: 5,
     borderRadius: 21,
     marginBottom: 15,
   },
@@ -431,6 +454,7 @@ const styles = StyleSheet.create({
   addItemBox: {
     minHeight: 56,
     borderWidth: 1,
+    borderBottomWidth: 4,
     borderRadius: 17,
     paddingLeft: 14,
     paddingRight: 7,
@@ -449,6 +473,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 13,
+    borderBottomWidth: 3,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -485,6 +510,7 @@ const styles = StyleSheet.create({
   itemCount: { fontFamily: 'Inter_400Regular', fontSize: 10 },
   listCard: {
     borderWidth: 1,
+    borderBottomWidth: 5,
     borderRadius: 19,
     paddingHorizontal: 14,
     marginBottom: 18,

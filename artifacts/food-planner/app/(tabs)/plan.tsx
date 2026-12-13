@@ -16,6 +16,7 @@ import { usePlanner } from '@/context/PlannerContext';
 import { useColors } from '@/hooks/useColors';
 import { getNextSevenDays, longDateLabel } from '@/utils/dates';
 import type { MealSlot, Recipe } from '@/types/food';
+import { liftedSurface, slightPerspective } from '@/constants/dimensional';
 
 const slots: MealSlot[] = ['Breakfast', 'Lunch', 'Dinner'];
 
@@ -65,7 +66,12 @@ export default function PlanScreen() {
           <View
             style={[
               styles.countBadge,
-              { backgroundColor: colors.paleSage, borderColor: colors.sage },
+              {
+                backgroundColor: colors.paleSage,
+                borderColor: colors.sage,
+                borderBottomColor: colors.sage,
+              },
+              liftedSurface(colors.forest),
             ]}
           >
             <Text style={[styles.count, { color: colors.primary }]}>
@@ -98,7 +104,10 @@ export default function PlanScreen() {
                   {
                     backgroundColor: active ? colors.primary : colors.card,
                     borderColor: active ? colors.primary : colors.border,
+                      borderBottomColor: active ? colors.forest : colors.sage,
                   },
+                    liftedSurface(colors.forest),
+                    slightPerspective,
                 ]}
               >
                 <Text
@@ -162,7 +171,13 @@ export default function PlanScreen() {
               key={slot}
               style={[
                 styles.mealCard,
-                { backgroundColor: colors.card, borderColor: colors.border },
+                {
+                  backgroundColor: colors.card,
+                  borderColor: colors.border,
+                  borderBottomColor: colors.sage,
+                },
+                liftedSurface(colors.forest),
+                slightPerspective,
               ]}
             >
               <View style={styles.mealTopline}>
@@ -223,7 +238,12 @@ export default function PlanScreen() {
                   onPress={() => openPicker(null, slot)}
                   style={[
                     styles.emptyMeal,
-                    { backgroundColor: colors.paleSage },
+                    {
+                      backgroundColor: colors.paleSage,
+                      borderBottomColor: colors.sage,
+                    },
+                    liftedSurface(colors.forest),
+                    slightPerspective,
                   ]}
                 >
                   <View
@@ -266,7 +286,12 @@ export default function PlanScreen() {
         <View
           style={[
             styles.tip,
-            { backgroundColor: colors.butter, borderColor: colors.butter },
+            {
+              backgroundColor: colors.butter,
+              borderColor: colors.butter,
+              borderBottomColor: colors.accent,
+            },
+            liftedSurface(colors.forest),
           ]}
         >
           <Feather name="shopping-bag" size={18} color={colors.tomato} />
@@ -304,12 +329,13 @@ const styles = StyleSheet.create({
     letterSpacing: 1.1,
     marginBottom: 5,
   },
-  title: { fontFamily: 'Inter_700Bold', fontSize: 28 },
+  title: { fontFamily: 'serif', fontSize: 28 },
   countBadge: {
     paddingHorizontal: 12,
     paddingVertical: 9,
     borderRadius: 18,
     borderWidth: 1,
+    borderBottomWidth: 3,
   },
   count: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   dateHeadline: {
@@ -322,6 +348,7 @@ const styles = StyleSheet.create({
     width: 57,
     height: 75,
     borderWidth: 1,
+    borderBottomWidth: 4,
     borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
@@ -369,6 +396,7 @@ const styles = StyleSheet.create({
   recipeMeta: { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 5 },
   emptyMeal: {
     minHeight: 73,
+    borderBottomWidth: 4,
     borderRadius: 16,
     paddingHorizontal: 10,
     flexDirection: 'row',

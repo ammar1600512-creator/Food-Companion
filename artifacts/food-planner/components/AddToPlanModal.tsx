@@ -14,6 +14,7 @@ import { usePlanner } from '@/context/PlannerContext';
 import { recipes } from '@/data/recipes';
 import { getNextSevenDays } from '@/utils/dates';
 import type { MealSlot, Recipe } from '@/types/food';
+import { liftedSurface, slightPerspective } from '@/constants/dimensional';
 
 const slots: MealSlot[] = ['Breakfast', 'Lunch', 'Dinner'];
 
@@ -64,6 +65,7 @@ export function AddToPlanModal({
           style={[
             styles.sheet,
             { backgroundColor: colors.background, borderColor: colors.border },
+            liftedSurface(colors.forest, 'strong'),
           ]}
         >
           <View style={styles.handleWrap}>
@@ -118,7 +120,10 @@ export function AddToPlanModal({
                     {
                       backgroundColor: selected ? colors.primary : colors.card,
                       borderColor: selected ? colors.primary : colors.border,
+                      borderBottomColor: selected ? colors.forest : colors.sage,
                     },
+                    liftedSurface(colors.forest),
+                    slightPerspective,
                   ]}
                 >
                   <Text
@@ -175,7 +180,9 @@ export function AddToPlanModal({
                             ? colors.paleSage
                             : colors.card,
                           borderColor: selected ? colors.primary : colors.border,
+                          borderBottomColor: colors.sage,
                         },
+                        liftedSurface(colors.forest),
                       ]}
                     >
                       <Text
@@ -224,7 +231,9 @@ export function AddToPlanModal({
                     {
                       backgroundColor: selected ? colors.paleSage : colors.card,
                       borderColor: selected ? colors.primary : colors.border,
+                      borderBottomColor: colors.sage,
                     },
+                    liftedSurface(colors.forest),
                   ]}
                 >
                   <Text
@@ -258,7 +267,11 @@ export function AddToPlanModal({
             disabled={!chosenRecipe}
             style={[
               styles.addButton,
-              { backgroundColor: chosenRecipe ? colors.primary : colors.muted },
+              {
+                backgroundColor: chosenRecipe ? colors.primary : colors.muted,
+                borderBottomColor: chosenRecipe ? colors.forest : colors.border,
+              },
+              liftedSurface(colors.forest),
             ]}
           >
             <Text
@@ -296,6 +309,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
     borderWidth: 1,
+    borderBottomWidth: 5,
     paddingHorizontal: 22,
     paddingBottom: 32,
   },
@@ -325,7 +339,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   title: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: 'serif',
     fontSize: 23,
   },
   subtitle: {
@@ -346,6 +360,7 @@ const styles = StyleSheet.create({
     width: 53,
     height: 66,
     borderWidth: 1,
+    borderBottomWidth: 3,
     borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
@@ -368,6 +383,7 @@ const styles = StyleSheet.create({
     width: 150,
     minHeight: 57,
     borderWidth: 1,
+    borderBottomWidth: 3,
     borderRadius: 15,
     justifyContent: 'center',
     paddingHorizontal: 11,
@@ -384,6 +400,7 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 54,
     borderWidth: 1,
+    borderBottomWidth: 3,
     borderRadius: 15,
     alignItems: 'center',
     justifyContent: 'center',
@@ -401,6 +418,7 @@ const styles = StyleSheet.create({
   addButton: {
     minHeight: 54,
     borderRadius: 17,
+    borderBottomWidth: 4,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

@@ -13,6 +13,11 @@ import { recipes } from '@/data/recipes';
 import { useColors } from '@/hooks/useColors';
 import { usePlanner } from '@/context/PlannerContext';
 import { getNextSevenDays } from '@/utils/dates';
+import {
+  gentlePerspective,
+  liftedSurface,
+  slightPerspective,
+} from '@/constants/dimensional';
 
 export default function HomeScreen() {
   const colors = useColors();
@@ -60,75 +65,88 @@ export default function HomeScreen() {
             style={[
               styles.searchButton,
               { backgroundColor: colors.card, borderColor: colors.border },
+              liftedSurface(colors.forest),
             ]}
           >
             <Feather name="search" size={19} color={colors.foreground} />
           </Pressable>
         </View>
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`View featured recipe ${featured.title}`}
-          testID="featured-recipe"
-          onPress={goToRecipe}
-          style={styles.featured}
+        <View
+          style={[
+            styles.featuredDeck,
+            liftedSurface(colors.forest, 'strong'),
+            gentlePerspective,
+          ]}
         >
-          <Image source={featured.image} style={styles.featureImage} />
           <View
-            style={[styles.featureScrim, { backgroundColor: colors.overlay }]}
+            pointerEvents="none"
+            style={[styles.featuredEdge, { backgroundColor: colors.sage }]}
           />
-          <View style={styles.featureTop}>
-            <View style={[styles.featureLabel, { backgroundColor: colors.card }]}>
-              <Text style={[styles.featureLabelText, { color: colors.forest }]}>
-                THIS WEEK&apos;S PICK
-              </Text>
-            </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`View featured recipe ${featured.title}`}
+            testID="featured-recipe"
+            onPress={goToRecipe}
+            style={styles.featured}
+          >
+            <Image source={featured.image} style={styles.featureImage} />
             <View
-              style={[
-                styles.featureTime,
-                { backgroundColor: colors.overlayStrong },
-              ]}
-            >
-              <Feather name="clock" size={13} color={colors.primaryForeground} />
-              <Text
+              style={[styles.featureScrim, { backgroundColor: colors.overlay }]}
+            />
+            <View style={styles.featureTop}>
+              <View style={[styles.featureLabel, { backgroundColor: colors.card }]}>
+                <Text style={[styles.featureLabelText, { color: colors.forest }]}>
+                  THIS WEEK&apos;S PICK
+                </Text>
+              </View>
+              <View
                 style={[
-                  styles.featureTimeText,
+                  styles.featureTime,
+                  { backgroundColor: colors.overlayStrong },
+                ]}
+              >
+                <Feather name="clock" size={13} color={colors.primaryForeground} />
+                <Text
+                  style={[
+                    styles.featureTimeText,
+                    { color: colors.primaryForeground },
+                  ]}
+                >
+                  {featured.timeMinutes} min
+                </Text>
+              </View>
+            </View>
+            <View style={styles.featureCopy}>
+              <Text
+                numberOfLines={2}
+                style={[styles.featureTitle, { color: colors.primaryForeground }]}
+              >
+                {featured.title}
+              </Text>
+              <Text
+                numberOfLines={1}
+                style={[
+                  styles.featureSubtitle,
                   { color: colors.primaryForeground },
                 ]}
               >
-                {featured.timeMinutes} min
+                {featured.subtitle}
               </Text>
+              <View
+                style={[
+                  styles.featureAction,
+                  { backgroundColor: colors.butter },
+                ]}
+              >
+                <Text style={[styles.featureActionText, { color: colors.forest }]}>
+                  Make it tonight
+                </Text>
+                <Feather name="arrow-up-right" size={16} color={colors.forest} />
+              </View>
             </View>
-          </View>
-          <View style={styles.featureCopy}>
-            <Text
-              numberOfLines={2}
-              style={[styles.featureTitle, { color: colors.primaryForeground }]}
-            >
-              {featured.title}
-            </Text>
-            <Text
-              numberOfLines={1}
-              style={[
-                styles.featureSubtitle,
-                { color: colors.primaryForeground },
-              ]}
-            >
-              {featured.subtitle}
-            </Text>
-            <View
-              style={[
-                styles.featureAction,
-                { backgroundColor: colors.butter },
-              ]}
-            >
-              <Text style={[styles.featureActionText, { color: colors.forest }]}>
-                Make it tonight
-              </Text>
-              <Feather name="arrow-up-right" size={16} color={colors.forest} />
-            </View>
-          </View>
-        </Pressable>
+          </Pressable>
+        </View>
 
         <View style={styles.sectionHeading}>
           <View>
@@ -155,7 +173,13 @@ export default function HomeScreen() {
           onPress={() => router.push('/plan')}
           style={[
             styles.weekCard,
-            { backgroundColor: colors.paleSage, borderColor: colors.sage },
+              {
+                backgroundColor: colors.paleSage,
+                borderColor: colors.sage,
+                borderBottomColor: colors.sage,
+              },
+              liftedSurface(colors.forest),
+              slightPerspective,
           ]}
         >
           <View style={[styles.weekIcon, { backgroundColor: colors.card }]}>
@@ -191,10 +215,22 @@ export default function HomeScreen() {
             onPress={() => router.push('/recipes')}
             style={[
               styles.shortcut,
-              { backgroundColor: colors.butter, borderColor: colors.butter },
+              {
+                backgroundColor: colors.butter,
+                borderColor: colors.butter,
+                borderBottomColor: colors.accent,
+              },
+              liftedSurface(colors.forest),
+              slightPerspective,
             ]}
           >
-            <View style={[styles.shortcutIcon, { backgroundColor: colors.card }]}>
+            <View
+              style={[
+                styles.shortcutIcon,
+                { backgroundColor: colors.card },
+                liftedSurface(colors.forest),
+              ]}
+            >
               <Feather name="book-open" size={18} color={colors.tomato} />
             </View>
             <Text style={[styles.shortcutTitle, { color: colors.foreground }]}>
@@ -211,10 +247,22 @@ export default function HomeScreen() {
             onPress={() => router.push('/grocery')}
             style={[
               styles.shortcut,
-              { backgroundColor: colors.sage, borderColor: colors.sage },
+              {
+                backgroundColor: colors.sage,
+                borderColor: colors.sage,
+                borderBottomColor: colors.primary,
+              },
+              liftedSurface(colors.forest),
+              slightPerspective,
             ]}
           >
-            <View style={[styles.shortcutIcon, { backgroundColor: colors.card }]}>
+            <View
+              style={[
+                styles.shortcutIcon,
+                { backgroundColor: colors.card },
+                liftedSurface(colors.forest),
+              ]}
+            >
               <Feather name="shopping-bag" size={18} color={colors.primary} />
             </View>
             <Text style={[styles.shortcutTitle, { color: colors.foreground }]}>
@@ -255,7 +303,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   greeting: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: 'serif',
     fontSize: 21,
     marginTop: 5,
   },
@@ -267,11 +315,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  featuredDeck: {
+    height: 369,
+    marginBottom: 30,
+    position: 'relative',
+    overflow: 'visible',
+  },
+  featuredEdge: {
+    ...StyleSheet.absoluteFill,
+    top: 8,
+    left: 3,
+    borderRadius: 28,
+  },
   featured: {
     height: 356,
     borderRadius: 26,
     overflow: 'hidden',
-    marginBottom: 30,
   },
   featureImage: {
     width: '100%',
@@ -317,7 +376,7 @@ const styles = StyleSheet.create({
     bottom: 18,
   },
   featureTitle: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: 'serif',
     fontSize: 27,
     lineHeight: 32,
     maxWidth: 285,
@@ -355,12 +414,13 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   sectionTitle: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: 'serif',
     fontSize: 19,
   },
   weekCard: {
     minHeight: 84,
     borderWidth: 1,
+    borderBottomWidth: 5,
     borderRadius: 21,
     paddingHorizontal: 14,
     flexDirection: 'row',
@@ -394,6 +454,7 @@ const styles = StyleSheet.create({
     minHeight: 144,
     borderRadius: 21,
     borderWidth: 1,
+    borderBottomWidth: 5,
     padding: 14,
   },
   shortcutIcon: {

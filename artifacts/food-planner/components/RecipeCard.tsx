@@ -4,6 +4,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import { usePlanner } from '@/context/PlannerContext';
 import type { Recipe } from '@/types/food';
+import { liftedSurface, slightPerspective } from '@/constants/dimensional';
 
 export function RecipeCard({ recipe }: { recipe: Recipe }) {
   const colors = useColors();
@@ -14,83 +15,95 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
   return (
     <View
       style={[
-        styles.card,
-        { backgroundColor: colors.card, borderColor: colors.border },
+        styles.cardShell,
+        liftedSurface(colors.forest),
+        slightPerspective,
       ]}
     >
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`Open ${recipe.title}`}
-        testID={`recipe-card-${recipe.id}`}
-        onPress={() =>
-          router.push({ pathname: '/recipe/[id]', params: { id: recipe.id } })
-        }
+      <View
+        style={[
+          styles.card,
+          {
+            backgroundColor: colors.card,
+            borderColor: colors.border,
+            borderBottomColor: colors.sage,
+          },
+        ]}
       >
-        <View style={styles.imageWrap}>
-          <Image source={recipe.image} style={styles.image} resizeMode="cover" />
-          <View
-            style={[
-              styles.categoryPill,
-              { backgroundColor: colors.card + 'E8' },
-            ]}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Open ${recipe.title}`}
+          testID={`recipe-card-${recipe.id}`}
+          onPress={() =>
+            router.push({ pathname: '/recipe/[id]', params: { id: recipe.id } })
+          }
+        >
+          <View style={styles.imageWrap}>
+            <Image source={recipe.image} style={styles.image} resizeMode="cover" />
+            <View
+              style={[
+                styles.categoryPill,
+                { backgroundColor: colors.card + 'E8' },
+              ]}
+            >
+              <Text style={[styles.categoryText, { color: colors.forest }]}>
+                {recipe.category}
+              </Text>
+            </View>
+          </View>
+        </Pressable>
+        <View style={styles.content}>
+          <View style={styles.titleRow}>
+            <Pressable
+              style={styles.titlePressable}
+              accessibilityRole="button"
+              onPress={() =>
+                router.push({
+                  pathname: '/recipe/[id]',
+                  params: { id: recipe.id },
+                })
+              }
+            >
+              <Text
+                numberOfLines={1}
+                style={[styles.title, { color: colors.foreground }]}
+              >
+                {recipe.title}
+              </Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={
+                isFavorite ? 'Remove from saved recipes' : 'Save recipe'
+              }
+              testID={`favorite-${recipe.id}`}
+              hitSlop={8}
+              onPress={() => toggleFavorite(recipe.id)}
+            >
+              <Feather
+                name={isFavorite ? 'heart' : 'heart'}
+                size={19}
+                color={isFavorite ? colors.tomato : colors.mutedForeground}
+                fill={isFavorite ? colors.tomato : 'transparent'}
+              />
+            </Pressable>
+          </View>
+          <Text
+            numberOfLines={2}
+            style={[styles.subtitle, { color: colors.mutedForeground }]}
           >
-            <Text style={[styles.categoryText, { color: colors.forest }]}>
-              {recipe.category}
+            {recipe.subtitle}
+          </Text>
+          <View style={styles.metaRow}>
+            <Feather name="clock" size={14} color={colors.primary} />
+            <Text style={[styles.metaText, { color: colors.mutedForeground }]}>
+              {recipe.timeMinutes} min
+            </Text>
+            <View style={[styles.dot, { backgroundColor: colors.border }]} />
+            <Text style={[styles.metaText, { color: colors.mutedForeground }]}>
+              {recipe.calories} cal
             </Text>
           </View>
-        </View>
-      </Pressable>
-      <View style={styles.content}>
-        <View style={styles.titleRow}>
-          <Pressable
-            style={styles.titlePressable}
-            accessibilityRole="button"
-            onPress={() =>
-              router.push({
-                pathname: '/recipe/[id]',
-                params: { id: recipe.id },
-              })
-            }
-          >
-            <Text
-              numberOfLines={1}
-              style={[styles.title, { color: colors.foreground }]}
-            >
-              {recipe.title}
-            </Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={
-              isFavorite ? 'Remove from saved recipes' : 'Save recipe'
-            }
-            testID={`favorite-${recipe.id}`}
-            hitSlop={8}
-            onPress={() => toggleFavorite(recipe.id)}
-          >
-            <Feather
-              name={isFavorite ? 'heart' : 'heart'}
-              size={19}
-              color={isFavorite ? colors.tomato : colors.mutedForeground}
-              fill={isFavorite ? colors.tomato : 'transparent'}
-            />
-          </Pressable>
-        </View>
-        <Text
-          numberOfLines={2}
-          style={[styles.subtitle, { color: colors.mutedForeground }]}
-        >
-          {recipe.subtitle}
-        </Text>
-        <View style={styles.metaRow}>
-          <Feather name="clock" size={14} color={colors.primary} />
-          <Text style={[styles.metaText, { color: colors.mutedForeground }]}>
-            {recipe.timeMinutes} min
-          </Text>
-          <View style={[styles.dot, { backgroundColor: colors.border }]} />
-          <Text style={[styles.metaText, { color: colors.mutedForeground }]}>
-            {recipe.calories} cal
-          </Text>
         </View>
       </View>
     </View>
@@ -98,15 +111,22 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
 }
 
 const styles = StyleSheet.create({
+  cardShell: {
+    borderRadius: 22,
+    marginBottom: 16,
+  },
   card: {
     borderWidth: 1,
+    borderBottomWidth: 5,
     borderRadius: 22,
     overflow: 'hidden',
-    marginBottom: 16,
   },
   imageWrap: {
     height: 176,
     position: 'relative',
+    overflow: 'hidden',
+    borderTopLeftRadius: 21,
+    borderTopRightRadius: 21,
   },
   image: {
     height: '100%',
@@ -140,7 +160,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 17,
     lineHeight: 22,
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: 'serif',
   },
   subtitle: {
     fontSize: 13,

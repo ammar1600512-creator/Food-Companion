@@ -6,6 +6,7 @@ import { recipes } from '@/data/recipes';
 import { usePlanner } from '@/context/PlannerContext';
 import { useColors } from '@/hooks/useColors';
 import { useRouter } from 'expo-router';
+import { liftedSurface } from '@/constants/dimensional';
 
 export default function SavedScreen() {
   const colors = useColors();
@@ -34,7 +35,12 @@ export default function SavedScreen() {
           <View
             style={[
               styles.countBadge,
-              { backgroundColor: colors.paleSage, borderColor: colors.sage },
+              {
+                backgroundColor: colors.paleSage,
+                borderColor: colors.sage,
+                borderBottomColor: colors.sage,
+              },
+              liftedSurface(colors.forest),
             ]}
           >
             <Text style={[styles.count, { color: colors.primary }]}>
@@ -51,7 +57,12 @@ export default function SavedScreen() {
           <View
             style={[
               styles.emptyCard,
-              { backgroundColor: colors.card, borderColor: colors.border },
+                    {
+                      backgroundColor: colors.card,
+                      borderColor: colors.border,
+                      borderBottomColor: colors.sage,
+                    },
+                    liftedSurface(colors.forest, 'strong'),
             ]}
           >
             <View
@@ -69,7 +80,14 @@ export default function SavedScreen() {
               accessibilityRole="button"
               testID="browse-recipes-from-saved"
               onPress={() => router.push('/recipes')}
-              style={[styles.browseButton, { backgroundColor: colors.primary }]}
+              style={[
+                styles.browseButton,
+                {
+                  backgroundColor: colors.primary,
+                  borderBottomColor: colors.forest,
+                },
+                liftedSurface(colors.forest),
+              ]}
             >
               <Text
                 style={[
@@ -107,18 +125,20 @@ const styles = StyleSheet.create({
     letterSpacing: 1.1,
     marginBottom: 5,
   },
-  title: { fontFamily: 'Inter_700Bold', fontSize: 28 },
+  title: { fontFamily: 'serif', fontSize: 28 },
   countBadge: {
     minWidth: 38,
     height: 38,
     borderRadius: 15,
     borderWidth: 1,
+    borderBottomWidth: 3,
     alignItems: 'center',
     justifyContent: 'center',
   },
   count: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   emptyCard: {
     borderWidth: 1,
+    borderBottomWidth: 5,
     borderRadius: 23,
     padding: 25,
     alignItems: 'center',
@@ -149,6 +169,7 @@ const styles = StyleSheet.create({
     marginTop: 18,
     minHeight: 46,
     borderRadius: 15,
+    borderBottomWidth: 4,
     paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',

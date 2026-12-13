@@ -14,6 +14,7 @@ import { RecipeCard } from '@/components/RecipeCard';
 import { recipes } from '@/data/recipes';
 import { useColors } from '@/hooks/useColors';
 import type { RecipeCategory } from '@/types/food';
+import { liftedSurface } from '@/constants/dimensional';
 
 const filters: Array<'All' | RecipeCategory> = [
   'All',
@@ -70,6 +71,7 @@ export default function RecipesScreen() {
             style={[
               styles.searchBox,
               { backgroundColor: colors.card, borderColor: colors.border },
+            liftedSurface(colors.forest),
             ]}
           >
             <Feather name="search" size={18} color={colors.mutedForeground} />
@@ -114,7 +116,9 @@ export default function RecipesScreen() {
                     {
                       backgroundColor: active ? colors.primary : colors.card,
                       borderColor: active ? colors.primary : colors.border,
+                      borderBottomColor: active ? colors.forest : colors.sage,
                     },
+                    liftedSurface(colors.forest),
                   ]}
                 >
                   <Text
@@ -143,7 +147,12 @@ export default function RecipesScreen() {
               <View
                 style={[
                   styles.empty,
-                  { backgroundColor: colors.card, borderColor: colors.border },
+                    {
+                      backgroundColor: colors.card,
+                      borderColor: colors.border,
+                      borderBottomColor: colors.sage,
+                    },
+                    liftedSurface(colors.forest),
                 ]}
               >
                 <View
@@ -190,11 +199,12 @@ const styles = StyleSheet.create({
     letterSpacing: 1.15,
     marginBottom: 5,
   },
-  title: { fontFamily: 'Inter_700Bold', fontSize: 29 },
+  title: { fontFamily: 'serif', fontSize: 29 },
   count: { fontFamily: 'Inter_500Medium', fontSize: 12, marginBottom: 5 },
   searchBox: {
     minHeight: 52,
     borderWidth: 1,
+    borderBottomWidth: 4,
     borderRadius: 17,
     paddingHorizontal: 15,
     flexDirection: 'row',
@@ -217,6 +227,7 @@ const styles = StyleSheet.create({
     minHeight: 34,
     borderRadius: 20,
     borderWidth: 1,
+    borderBottomWidth: 3,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -226,6 +237,7 @@ const styles = StyleSheet.create({
     marginTop: 26,
     minHeight: 230,
     borderWidth: 1,
+    borderBottomWidth: 5,
     borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
